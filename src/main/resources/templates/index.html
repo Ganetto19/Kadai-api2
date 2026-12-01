@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head><meta charset="UTF-8"><title>メモ</title></head>
+<body>
+<h1>メモ一覧</h1>
+<p>ログイン中: <span th:text="${username}"></span></p>
+<form th:action="@{/logout}" method="post"><button type="submit">ログアウト</button></form>
+
+<h2>追加</h2>
+<div>
+    <input id="title" placeholder="タイトル">
+    <input id="content" placeholder="内容">
+    <button onclick="addMemo()">追加</button>
+</div>
+
+<h2>一覧（APIから取得）</h2>
+<ul id="list"></ul>
+
+<script>
+async function load() {
+    const res = await fetch('/api/memos');
+    const memos = await res.json();
+    const ul = document.getElementById('list');
+    ul.innerHTML = '';
+    memos.forEach(m => {
+        const li = document.createElement('li');
+        li.textContent = m.title + ' : ' + (m.content ?? '') + ' ';
+        const del = document.createElement('button');
+        del.textContent = '削除';
+        del.onclick = async () => { await fetch('/api/memos/' + m.id, {method: 'DELETE'}); load(); };
+        li.appendChild(del);
+        ul.appendChild(li);
+    });
+}
+async function addMemo() {
+    const title = document.getElementById('title').value;
+    const content = document.getElementById('content').value;
+    await fetch('/api/memos', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({title, content})
+    });
+    document.getElementById('title').value = '';
+    document.getElementById('content').value = '';
+    load();
+}
+load();
+</script>
+</body>
+</html>
