@@ -1,4 +1,4 @@
-package com.example.memoapi.dto;
+package com.example.kadaiapi.dto;
 
 import lombok.Data;
 

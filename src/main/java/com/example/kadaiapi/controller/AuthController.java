@@ -1,6 +1,6 @@
 package com.example.kadaiapi.controller;
 
-import com.example.kadaiapi.entity.User;
+import com.example.kadaiapi.dto.User;
 import com.example.kadaiapi.mapper.UserMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;

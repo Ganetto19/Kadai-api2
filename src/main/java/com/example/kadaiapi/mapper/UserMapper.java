@@ -1,6 +1,6 @@
 package com.example.kadaiapi.mapper;
 
-import com.example.kadaiapi.entity.User;
+import com.example.kadaiapi.dto.User;
 import org.apache.ibatis.annotations.*;
 
 @Mapper

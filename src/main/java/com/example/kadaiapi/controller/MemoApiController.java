@@ -1,6 +1,6 @@
 package com.example.kadaiapi.controller;
 
-import com.example.kadaiapi.entity.Memo;
+import com.example.kadaiapi.dto.Memo;
 import com.example.kadaiapi.mapper.MemoMapper;
 import com.example.kadaiapi.mapper.UserMapper;
 import jakarta.validation.Valid;

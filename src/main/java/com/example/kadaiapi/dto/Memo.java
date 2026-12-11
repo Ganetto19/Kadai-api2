@@ -1,4 +1,4 @@
-package com.example.kadaiapi.entity;
+package com.example.kadaiapi.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;

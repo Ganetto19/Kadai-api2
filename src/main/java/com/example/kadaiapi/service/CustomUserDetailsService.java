@@ -1,6 +1,6 @@
 package com.example.kadaiapi.service;
 
-import com.example.kadaiapi.entity.User;
+import com.example.kadaiapi.dto.User;
 import com.example.kadaiapi.mapper.UserMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;

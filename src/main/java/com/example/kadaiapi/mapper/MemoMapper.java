@@ -1,6 +1,6 @@
 package com.example.kadaiapi.mapper;
 
-import com.example.kadaiapi.entity.Memo;
+import com.example.kadaiapi.dto.Memo;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
